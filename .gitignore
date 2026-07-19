@@ -1,16 +1,30 @@
-# Virtual Environment
-venv/
+# =========================
+# Backend (FastAPI / Python)
+# =========================
 
-# Environment variables (secrets)
-.env
+backend/venv/
+backend/.env
 
-# Python cache
-__pycache__/
-*.pyc
+backend/__pycache__/
+backend/**/*.pyc
 
+# =========================
+# Frontend (React)
+# =========================
+
+frontend/node_modules/
+frontend/.env
+frontend/dist/
+
+# =========================
 # IDE
+# =========================
+
 .vscode/
 .idea/
 
+# =========================
 # OS
+# =========================
+
 .DS_Store
