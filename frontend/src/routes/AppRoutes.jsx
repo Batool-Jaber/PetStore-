@@ -4,6 +4,8 @@ import Register from '../pages/Register/Register'
 import Home from '../pages/Home/Home'
 import Categories from '../pages/Categories/Categories'
 import Products from '../pages/Products/Products'
+import Profile from '../pages/Profile/Profile'
+import ProtectedRoute from './ProtectedRoute'
 function AppRoutes() {
   return (
     <Routes>
@@ -12,6 +14,10 @@ function AppRoutes() {
       <Route path="/register" element={<Register />} />
       <Route path="/categories" element={<Categories />} />
       <Route path="/products" element={<Products />} />
+      <Route
+        path="/profile"
+        element={<ProtectedRoute><Profile /></ProtectedRoute>}
+      />
     </Routes>
   )
 }
