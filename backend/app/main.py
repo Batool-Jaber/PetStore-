@@ -1,6 +1,6 @@
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
-from app.routers import auth, categories
+from app.routers import auth, categories, products
 
 app = FastAPI(title="Royal Pet Store API")
 
@@ -14,7 +14,7 @@ app.add_middleware(
 
 app.include_router(auth.router)
 app.include_router(categories.router)
-
+app.include_router(products.router)
 @app.get("/")
 def root():
     return {"message": "Royal Pet Store API is running"}
