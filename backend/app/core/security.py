@@ -51,3 +51,12 @@ def get_current_user(request: Request, db: Session = Depends(get_db)) -> User:
         raise credentials_exception
 
     return user
+
+
+def require_admin(current_user: User = Depends(get_current_user)) -> User:
+    if current_user.role_id != 2:
+        raise HTTPException(
+            status_code=status.HTTP_403_FORBIDDEN,
+            detail="هذا الإجراء متاح للأدمن فقط",
+        )
+    return current_user
