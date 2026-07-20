@@ -3,7 +3,7 @@ import Login from '../pages/Login/Login'
 import Register from '../pages/Register/Register'
 import Home from '../pages/Home/Home'
 import Categories from '../pages/Categories/Categories'
-
+import Products from '../pages/Products/Products'
 function AppRoutes() {
   return (
     <Routes>
@@ -11,6 +11,7 @@ function AppRoutes() {
       <Route path="/login" element={<Login />} />
       <Route path="/register" element={<Register />} />
       <Route path="/categories" element={<Categories />} />
+      <Route path="/products" element={<Products />} />
     </Routes>
   )
 }
