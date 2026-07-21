@@ -8,6 +8,7 @@ import Profile from '../pages/Profile/Profile'
 import ProtectedRoute from './ProtectedRoute'
 import AdminCategories from '../pages/AdminCategories/AdminCategories'
 import AdminRoute from './AdminRoute'
+import AdminProducts from '../pages/AdminProducts/AdminProducts'
 function AppRoutes() {
   return (
     <Routes>
@@ -22,6 +23,9 @@ function AppRoutes() {
       <Route
         path="/admin/categories"
         element={<AdminRoute><AdminCategories /> </AdminRoute>} />
+      <Route
+        path="/admin/products"
+        element={<AdminRoute><AdminProducts /></AdminRoute>}/>
     </Routes>
   )
 }
