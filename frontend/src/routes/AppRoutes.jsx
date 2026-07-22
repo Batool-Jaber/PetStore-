@@ -25,6 +25,7 @@ function AppRoutes() {
         <Route path="/categories" element={<Categories />} />
         <Route path="/products" element={<Products />} />
         <Route path="/brands" element={<Brands />} />
+        
         <Route
           path="/profile"
           element={ <ProtectedRoute> <Profile /> </ProtectedRoute> }/>
@@ -36,7 +37,7 @@ function AppRoutes() {
           element={<AdminRoute><AdminLayout /> </AdminRoute>} />
         <Route path="/admin" element={<AdminRoute><AdminLayout /></AdminRoute>}>
         <Route index element={<Navigate to="/admin/products" replace />} />
-       
+        <Route path="brands" element={<AdminBrands />} />
         <Route path="categories" element={<AdminCategories />} />
         <Route path="products" element={<AdminProducts />} />
         <Route path="brands" element={<AdminBrands />} />

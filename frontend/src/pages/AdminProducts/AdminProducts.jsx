@@ -7,6 +7,7 @@ import {
 } from '../../services/productService'
 import { getCategories } from '../../services/categoryService'
 import Modal from '../../components/common/Modal'
+import { getBrands } from '../../services/brandService'
 
 const inputClass =
   'w-full h-11 px-4 rounded-lg border border-outline-variant bg-surface focus:border-primary focus:ring-1 focus:ring-primary transition-all outline-none'
@@ -18,14 +19,15 @@ const emptyForm = {
   stockQuantity: '',
   imageUrl: '',
   categoryId: '',
+  brandId: '',
   isActive: true,
 }
-
 const LOW_STOCK_THRESHOLD = 5
 
 function AdminProducts() {
   const [products, setProducts] = useState([])
   const [categories, setCategories] = useState([])
+  const [brands, setBrands] = useState([])
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState('')
 
@@ -38,20 +40,22 @@ function AdminProducts() {
   const [formError, setFormError] = useState('')
   const [formLoading, setFormLoading] = useState(false)
 
-  const fetchAll = async () => {
-    try {
-      const [productsData, categoriesData] = await Promise.all([
-        getProducts(),
-        getCategories(),
-      ])
-      setProducts(productsData)
-      setCategories(categoriesData)
-    } catch (err) {
-      setError('تعذر تحميل البيانات')
-    } finally {
-      setLoading(false)
-    }
+const fetchAll = async () => {
+  try {
+    const [productsData, categoriesData, brandsData] = await Promise.all([
+      getProducts(),
+      getCategories(),
+      getBrands(),
+    ])
+    setProducts(productsData)
+    setCategories(categoriesData)
+    setBrands(brandsData)
+  } catch (err) {
+    setError('تعذر تحميل البيانات')
+  } finally {
+    setLoading(false)
   }
+}
 
   useEffect(() => {
     fetchAll()
@@ -100,6 +104,7 @@ function AdminProducts() {
       stockQuantity: product.stock_quantity,
       imageUrl: product.image_url || '',
       categoryId: product.category_id,
+      brandId: product.brand_id || '',
       isActive: product.is_active,
     })
     setFormError('')
@@ -123,6 +128,7 @@ function AdminProducts() {
       stock_quantity: parseInt(form.stockQuantity) || 0,
       image_url: form.imageUrl || null,
       category_id: parseInt(form.categoryId),
+      brand_id: form.brandId ? parseInt(form.brandId) : null,
       is_active: form.isActive,
     }
 
@@ -261,6 +267,7 @@ function AdminProducts() {
                     <td className="px-4 py-3 text-on-surface-variant text-sm">
                       {categoryNameById[p.category_id] || '—'}
                     </td>
+                    
                     <td className="px-4 py-3 font-semibold">
                       {Number(p.price).toFixed(2)} د.أ
                     </td>
@@ -383,7 +390,21 @@ function AdminProducts() {
                 ))}
               </select>
             </div>
-
+            <div className="space-y-1">
+              <label className="text-sm font-medium block px-1">الماركة (اختياري)</label>
+              <select
+                value={form.brandId}
+                onChange={(e) => setForm({ ...form, brandId: e.target.value })}
+                className={inputClass}
+              >
+                <option value="">بدون ماركة</option>
+                {brands.map((b) => (
+                  <option key={b.id} value={b.id}>
+                    {b.name}
+                  </option>
+                ))}
+              </select>
+              </div>
             <div className="space-y-1">
               <label className="text-sm font-medium block px-1">الحالة</label>
               <div className="flex gap-4 items-center h-11">

@@ -38,6 +38,12 @@ function AdminLayout() {
               </span>
               إضافة منتج
             </NavLink>
+            <NavLink to="/admin/brands" className={adminNavClass}>
+                <span className="material-symbols-outlined text-lg">
+                    sell
+                </span>
+                إدارة الماركات
+            </NavLink>
           </nav>
 
           <Link

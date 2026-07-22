@@ -13,3 +13,6 @@ class BrandResponse(BaseModel):
 
     class Config:
         from_attributes = True
+
+class BrandUpdate(BaseModel):
+    name: str | None = None
