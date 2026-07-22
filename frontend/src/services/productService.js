@@ -9,3 +9,12 @@ export const createProduct = async (productData) => {
   const response = await api.post('/products/', productData)
   return response.data
 }
+
+export const updateProduct = async (productId, productData) => {
+  const response = await api.put(`/products/${productId}`, productData)
+  return response.data
+}
+
+export const deleteProduct = async (productId) => {
+  await api.delete(`/products/${productId}`)
+}
