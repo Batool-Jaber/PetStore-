@@ -7,25 +7,28 @@ export const AuthProvider = ({ children }) => {
   const [user, setUser] = useState(null)
   const [loading, setLoading] = useState(true)
 
-  const checkAuth = async () => {
-    try {
-      const currentUser = await getCurrentUser()
-      setUser(currentUser)
-    } catch (error) {
-      setUser(null)
-    } finally {
-      setLoading(false)
-    }
+const checkAuth = async () => {
+  try {
+    const currentUser = await getCurrentUser()
+    setUser(currentUser)
+    return currentUser
+  } catch (error) {
+    setUser(null)
+    return null
+  } finally {
+    setLoading(false)
   }
+}
+
+const login = async (credentials) => {
+  await loginUser(credentials)
+  return await checkAuth()
+}
 
   useEffect(() => {
     checkAuth()
   }, [])
 
-  const login = async (credentials) => {
-    await loginUser(credentials)
-    await checkAuth()
-  }
 
   const logout = async () => {
     await logoutUser()
