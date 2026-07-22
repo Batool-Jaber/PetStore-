@@ -51,5 +51,10 @@ def delete_category(db: Session, category_id: int) -> bool:
         return False
 
     db.delete(category)
-    db.commit()
+    try:
+        db.commit()
+    except IntegrityError:
+        db.rollback()
+        raise ValueError("لا يمكن حذف الفئة لأنها مرتبطة بمنتجات موجودة")
     return True
+

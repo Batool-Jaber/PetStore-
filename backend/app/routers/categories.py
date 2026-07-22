@@ -64,13 +64,19 @@ def update_existing_category(
     return category
 
 
+
+
 @router.delete("/{category_id}", status_code=status.HTTP_204_NO_CONTENT)
 def delete_existing_category(
     category_id: int,
     db: Session = Depends(get_db),
     admin=Depends(require_admin),
 ):
-    deleted = delete_category(db, category_id)
+    try:
+        deleted = delete_category(db, category_id)
+    except ValueError as e:
+        raise HTTPException(status_code=status.HTTP_400_BAD_REQUEST, detail=str(e))
+
     if not deleted:
         raise HTTPException(
             status_code=status.HTTP_404_NOT_FOUND,

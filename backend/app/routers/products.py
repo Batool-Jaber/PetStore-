@@ -62,14 +62,17 @@ def update_existing_product(
         )
     return product
 
-
 @router.delete("/{product_id}", status_code=status.HTTP_204_NO_CONTENT)
 def delete_existing_product(
     product_id: int,
     db: Session = Depends(get_db),
     admin=Depends(require_admin),
 ):
-    deleted = delete_product(db, product_id)
+    try:
+        deleted = delete_product(db, product_id)
+    except ValueError as e:
+        raise HTTPException(status_code=status.HTTP_400_BAD_REQUEST, detail=str(e))
+
     if not deleted:
         raise HTTPException(
             status_code=status.HTTP_404_NOT_FOUND,

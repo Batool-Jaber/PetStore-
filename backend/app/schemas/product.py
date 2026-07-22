@@ -27,6 +27,10 @@ class ProductResponse(BaseModel):
     created_at: datetime
     updated_at: datetime | None = None
 
+    class Config:
+        from_attributes = True
+
+
 class ProductUpdate(BaseModel):
     name: str | None = None
     description: str | None = None
@@ -36,6 +40,3 @@ class ProductUpdate(BaseModel):
     is_active: bool | None = None
     category_id: int | None = None
     brand_id: int | None = None
-
-    class Config:
-        from_attributes = True
