@@ -1,5 +1,7 @@
 import { useState, useEffect } from 'react'
+import { Link } from 'react-router-dom'
 import { getCategories } from '../../services/categoryService'
+import { getCategoryIcon, CATEGORY_COLOR_STYLES } from '../../utils/categoryStyle'
 
 function Categories() {
   const [categories, setCategories] = useState([])
@@ -20,26 +22,59 @@ function Categories() {
     fetchCategories()
   }, [])
 
-  if (loading) return <div className="p-8 text-center">جاري التحميل...</div>
-  if (error) return <div className="p-8 text-center text-red-600">{error}</div>
+  if (loading)
+    return (
+      <div className="min-h-screen flex items-center justify-center bg-surface">
+        <p className="font-sans text-on-surface-variant">جاري التحميل...</p>
+      </div>
+    )
+  if (error)
+    return (
+      <div className="min-h-screen flex items-center justify-center bg-surface">
+        <p className="font-sans text-error">{error}</p>
+      </div>
+    )
 
   return (
-    <div className="min-h-screen bg-gray-50 p-8">
-      <h1 className="text-2xl font-bold mb-6">الفئات</h1>
-      {categories.length === 0 ? (
-        <p className="text-gray-500">لا توجد فئات حاليًا</p>
-      ) : (
-        <ul className="space-y-3">
-          {categories.map((cat) => (
-            <li key={cat.id} className="bg-white p-4 rounded shadow-sm">
-              <h2 className="font-semibold">{cat.name}</h2>
-              {cat.description && (
-                <p className="text-gray-600 text-sm">{cat.description}</p>
-              )}
-            </li>
-          ))}
-        </ul>
-      )}
+    <div className="min-h-screen bg-surface font-sans" dir="rtl">
+      <div className="max-w-6xl mx-auto px-4 md:px-16 py-12">
+        <div className="mb-10">
+          <span className="text-secondary text-sm font-medium tracking-wider uppercase">
+            تصفح
+          </span>
+          <h1 className="text-2xl md:text-3xl font-bold text-primary mt-1">
+            كل الفئات
+          </h1>
+        </div>
+
+        {categories.length === 0 ? (
+          <p className="text-on-surface-variant">لا توجد فئات حاليًا</p>
+        ) : (
+          <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6">
+            {categories.map((cat, i) => (
+              <Link
+                key={cat.id}
+                to="/products"
+                className={`group flex flex-col gap-4 p-6 rounded-2xl shadow-[0px_4px_20px_rgba(0,35,102,0.05)] hover:shadow-[0px_8px_30px_rgba(0,35,102,0.08)] transition-all ${CATEGORY_COLOR_STYLES[i % CATEGORY_COLOR_STYLES.length]}`}
+              >
+                <span className="material-symbols-outlined text-4xl">
+                  {getCategoryIcon(cat.name)}
+                </span>
+                <div>
+                  <h2 className="font-bold text-lg text-primary mb-1">
+                    {cat.name}
+                  </h2>
+                  {cat.description && (
+                    <p className="text-sm text-on-surface-variant line-clamp-2">
+                      {cat.description}
+                    </p>
+                  )}
+                </div>
+              </Link>
+            ))}
+          </div>
+        )}
+      </div>
     </div>
   )
 }
