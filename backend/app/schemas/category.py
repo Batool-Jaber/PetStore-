@@ -13,5 +13,10 @@ class CategoryResponse(BaseModel):
     description: str | None = None
     created_at: datetime
 
+class CategoryUpdate(BaseModel):
+    name: str | None = None
+    description: str | None = None
+
+
     class Config:
         from_attributes = True

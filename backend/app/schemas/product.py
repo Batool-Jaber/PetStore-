@@ -27,5 +27,15 @@ class ProductResponse(BaseModel):
     created_at: datetime
     updated_at: datetime | None = None
 
+class ProductUpdate(BaseModel):
+    name: str | None = None
+    description: str | None = None
+    price: Decimal | None = None
+    stock_quantity: int | None = None
+    image_url: str | None = None
+    is_active: bool | None = None
+    category_id: int | None = None
+    brand_id: int | None = None
+
     class Config:
         from_attributes = True
