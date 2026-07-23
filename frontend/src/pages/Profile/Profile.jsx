@@ -30,13 +30,12 @@ function Profile() {
             <span className="text-sm font-medium">الملف الشخصي</span>
           </a>
 
-          <div className="flex items-center gap-3 text-outline px-4 py-3 rounded-lg cursor-not-allowed">
-            <span className="material-symbols-outlined">shopping_bag</span>
-            <span className="text-sm font-medium">طلباتي</span>
-            <span className="text-[10px] mr-auto bg-outline-variant/40 px-2 py-0.5 rounded-full">
-              قريبًا
-            </span>
-          </div>
+    
+
+          <a className="flex items-center gap-3 text-on-surface-variant hover:bg-primary-container/10 hover:text-primary rounded-lg px-4 py-3 transition-colors"href="/orders">
+              <span className="material-symbols-outlined">shopping_bag</span>
+              <span className="text-sm font-medium">طلباتي</span>
+          </a>
 
           <div className="mt-4 pt-4 border-t border-outline-variant">
             <button

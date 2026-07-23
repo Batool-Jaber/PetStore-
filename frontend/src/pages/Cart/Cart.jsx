@@ -1,10 +1,11 @@
-import { Link } from 'react-router-dom'
 import { useCart } from '../../hooks/useCart'
+import { Link, useNavigate } from 'react-router-dom'
 
 function Cart() {
   const { cart, loading, updateItem, removeItem } = useCart()
   const DELIVERY_FEE = 2
-  
+  const navigate = useNavigate()
+
   if (loading)
     return (
       <div className="min-h-screen flex items-center justify-center bg-surface">
@@ -165,17 +166,15 @@ const total = subtotal + (items.length > 0 ? DELIVERY_FEE : 0)
                   ⚠️ الكمية المتوفرة بالمخزون قد تتغيّر حتى إتمام الشراء فعليًا.
                 </p>
 
-                <button
-                  disabled
-                  title="إتمام الشراء غير متاح بعد"
-                  className="w-full bg-secondary/40 text-white py-4 rounded-lg font-semibold cursor-not-allowed flex items-center justify-center gap-2"
-                >
-                  <span>إتمام عملية الشراء (قريبًا)</span>
-                  <span className="material-symbols-outlined">
-                    shopping_cart_checkout
-                  </span>
-                </button>
-
+             <button
+                onClick={() => navigate('/checkout')}
+                className="w-full bg-secondary text-white py-4 rounded-lg font-semibold hover:opacity-90 active:scale-[0.98] transition-all flex items-center justify-center gap-2"
+              >
+                <span>إتمام عملية الشراء</span>
+                <span className="material-symbols-outlined">
+                  shopping_cart_checkout
+                </span>
+              </button>
                 <div className="flex flex-col gap-3 pt-2">
                   <div className="flex items-center gap-3 text-on-surface-variant text-sm">
                     <span className="material-symbols-outlined text-primary text-lg">

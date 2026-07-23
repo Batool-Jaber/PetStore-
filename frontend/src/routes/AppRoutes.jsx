@@ -12,6 +12,8 @@ import AdminProducts from '../pages/AdminProducts/AdminProducts'
 import AdminBrands from '../pages/AdminBrands/AdminBrands'
 import { Routes, Route, Navigate } from 'react-router-dom'
 import Cart from '../pages/Cart/Cart'
+import Checkout from '../pages/Checkout/Checkout'
+import Orders from '../pages/Orders/Orders'
 
 function AppRoutes() {
   return (
@@ -26,6 +28,22 @@ function AppRoutes() {
         <Route
           path="/cart"
           element={<ProtectedRoute> <Cart /></ProtectedRoute>}/>
+          <Route
+          path="/checkout"
+          element={
+            <ProtectedRoute>
+              <Checkout />
+            </ProtectedRoute>
+          }
+        />
+        <Route
+          path="/orders"
+          element={
+            <ProtectedRoute>
+              <Orders />
+            </ProtectedRoute>
+          }
+        />
         <Route
           path="/profile"
           element={ <ProtectedRoute> <Profile /> </ProtectedRoute> }/>

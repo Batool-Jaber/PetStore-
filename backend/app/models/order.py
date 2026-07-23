@@ -34,6 +34,7 @@ class Order(Base):
     payment_status = Column(Enum(PaymentStatus), nullable=False, default=PaymentStatus.unpaid)
     total_amount = Column(Numeric(10, 2), nullable=False)
     shipping_address = Column(Text, nullable=False)
+    phone = Column(String, nullable=True)
     created_at = Column(DateTime(timezone=True), server_default=func.now())
     updated_at = Column(DateTime(timezone=True), onupdate=func.now())
 
