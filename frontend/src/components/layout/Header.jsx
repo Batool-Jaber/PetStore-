@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { NavLink, Link } from 'react-router-dom'
 import { useAuth } from '../../hooks/useAuth'
+import { useCart } from '../../hooks/useCart'
 
 const navLinkClass = ({ isActive }) =>
   `font-medium transition-colors ${
@@ -12,6 +13,8 @@ const navLinkClass = ({ isActive }) =>
 function Header() {
   const { user, logout } = useAuth()
   const [menuOpen, setMenuOpen] = useState(false)
+  const { itemCount } = useCart()
+
 
   return (
     <header className="sticky top-0 w-full z-50 bg-surface/80 backdrop-blur-md shadow-[0px_4px_20px_rgba(0,35,102,0.05)]">
@@ -30,15 +33,23 @@ function Header() {
           <NavLink to="/" end className={navLinkClass}>
             الرئيسية
           </NavLink>
-          <NavLink to="/categories" className={navLinkClass}>
-            الفئات
-          </NavLink>
+          
           <NavLink to="/products" className={navLinkClass}>
             المنتجات
           </NavLink>
         </nav>
-
+       
         <div className="flex items-center gap-4">
+           <Link to="/cart" className="relative hover:opacity-80 transition-opacity">
+          <span className="material-symbols-outlined text-primary text-2xl">
+            shopping_cart
+          </span>
+          {itemCount > 0 && (
+            <span className="absolute -top-1 -right-1 bg-secondary text-white text-[10px] w-4 h-4 flex items-center justify-center rounded-full">
+              {itemCount}
+            </span>
+          )}
+        </Link>
           {user ? (
             <>
             <Link to="/profile" 
@@ -81,9 +92,6 @@ function Header() {
         <nav className="md:hidden flex flex-col gap-4 px-4 pb-4 bg-surface">
           <NavLink to="/" end onClick={() => setMenuOpen(false)} className={navLinkClass}>
             الرئيسية
-          </NavLink>
-          <NavLink to="/categories" onClick={() => setMenuOpen(false)} className={navLinkClass}>
-            الفئات
           </NavLink>
           <NavLink to="/products" onClick={() => setMenuOpen(false)} className={navLinkClass}>
             المنتجات

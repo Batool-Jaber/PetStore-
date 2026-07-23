@@ -3,13 +3,21 @@ import { Link } from 'react-router-dom'
 import { getCategories } from '../../services/categoryService'
 import { getProducts } from '../../services/productService'
 import { getCategoryIcon, CATEGORY_COLOR_STYLES } from '../../utils/categoryStyle'
+import { useCart } from '../../hooks/useCart'
 
 function Home() {
   const [categories, setCategories] = useState([])
   const [products, setProducts] = useState([])
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState('')
-
+  const { addItem } = useCart()
+  const handleAddToCart = async (productId) => {
+    try {
+      await addItem(productId, 1)
+    } catch (err) {
+      alert(err.response?.data?.detail || 'تعذر إضافة المنتج للسلة')
+    }
+  }
   useEffect(() => {
     const fetchData = async () => {
       try {
@@ -66,10 +74,9 @@ function Home() {
               ومستلزمات الراحة التي تليق بصديقك الوفي.
             </p>
             <div className="flex flex-wrap gap-4 pt-4">
-              <Link
+             <Link
                 to="/products"
-                className="bg-secondary text-white px-8 py-4 rounded-xl font-semibold hover:brightness-110 transition-all shadow-lg"
-              >
+                className="bg-secondary text-white px-8 py-4 rounded-xl font-semibold hover:brightness-110 transition-all shadow-lg" >
                 تسوق مستلزمات الحيوانات
               </Link>
             </div>
@@ -95,7 +102,7 @@ function Home() {
             {categories.map((cat, i) => (
               <Link
                 key={cat.id}
-                to="/categories"
+                to={`/products?category=${cat.id}`}
                 className={`group flex flex-col items-center justify-center gap-3 aspect-square rounded-xl shadow-[0px_4px_20px_rgba(0,35,102,0.05)] hover:shadow-[0px_8px_30px_rgba(0,35,102,0.08)] transition-all ${CATEGORY_COLOR_STYLES[i % CATEGORY_COLOR_STYLES.length]}`}
               >
                 <span className="material-symbols-outlined text-4xl">
@@ -166,9 +173,12 @@ function Home() {
                       <span className="text-2xl font-bold text-primary">
                         {Number(featuredProduct.price).toFixed(2)} د.أ
                       </span>
-                      <button className="bg-secondary text-white px-6 py-2 rounded-lg font-medium hover:brightness-110 transition-colors">
-                        أضف للسلة
-                      </button>
+                     <button
+  onClick={() => handleAddToCart(featuredProduct.id)}
+  className="bg-secondary text-white px-6 py-2 rounded-lg font-medium hover:brightness-110 transition-colors"
+>
+  أضف للسلة
+</button>
                     </div>
                   </div>
                 </div>
@@ -201,7 +211,7 @@ function Home() {
                       {Number(p.price).toFixed(2)} د.أ
                     </span>
                     <button className="bg-primary text-white p-2 rounded-lg hover:bg-primary-container transition-colors">
-                      <span className="material-symbols-outlined block">
+                      <span className="material-symbols-outlined block" onClick={() => handleAddToCart(p.id)}>
                         add_shopping_cart
                       </span>
                     </button>
@@ -263,11 +273,6 @@ function Home() {
           <div className="space-y-4">
             <h4 className="font-semibold">روابط سريعة</h4>
             <ul className="space-y-2 text-white/70 text-sm">
-              <li>
-                <Link to="/categories" className="hover:text-secondary">
-                  الفئات
-                </Link>
-              </li>
               <li>
                 <Link to="/products" className="hover:text-secondary">
                   المنتجات
