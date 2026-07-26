@@ -14,6 +14,8 @@ import { Routes, Route, Navigate } from 'react-router-dom'
 import Cart from '../pages/Cart/Cart'
 import Checkout from '../pages/Checkout/Checkout'
 import Orders from '../pages/Orders/Orders'
+import AdminOrders from '../pages/AdminOrders/AdminOrders'
+
 
 function AppRoutes() {
   return (
@@ -55,6 +57,7 @@ function AppRoutes() {
         <Route path="categories" element={<AdminCategories />} />
         <Route path="products" element={<AdminProducts />} />
         <Route path="brands" element={<AdminBrands />} />
+        <Route path="orders" element={<AdminOrders />} />
       </Route>
     </Routes>
   )

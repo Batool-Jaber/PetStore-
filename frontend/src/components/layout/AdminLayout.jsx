@@ -44,6 +44,12 @@ function AdminLayout() {
                 </span>
                 إدارة الماركات
             </NavLink>
+            <NavLink to="/admin/orders" className={adminNavClass}>
+                <span className="material-symbols-outlined text-lg">
+                  receipt_long
+                </span>
+                إدارة الطلبات
+            </NavLink>
           </nav>
 
           <Link
