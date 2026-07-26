@@ -2,18 +2,28 @@ import { useState } from 'react'
 import { useNavigate, Link } from 'react-router-dom'
 import { registerUser } from '../../services/authService'
 
+const PHONE_REGEX = /^07[789]\d{7}$/
+
 function Register() {
   const [fullName, setFullName] = useState('')
   const [email, setEmail] = useState('')
   const [password, setPassword] = useState('')
   const [phone, setPhone] = useState('')
+  const [phoneError, setPhoneError] = useState('')
   const [error, setError] = useState('')
   const [loading, setLoading] = useState(false)
   const navigate = useNavigate()
 
-  const handleSubmit = async (e) => {
+const handleSubmit = async (e) => {
     e.preventDefault()
     setError('')
+
+    if (phone && !PHONE_REGEX.test(phone)) {
+      setPhoneError('الرجاء إدخال رقم هاتف أردني صحيح مكوّن من 10 أرقام ويبدأ بـ 07')
+      return
+    }
+    setPhoneError('')
+
     setLoading(true)
     try {
       await registerUser({
@@ -136,18 +146,24 @@ function Register() {
                 />
               </div>
 
-              <div className="space-y-2">
-                <label className="text-sm font-medium text-on-surface block px-1">
-                  رقم الهاتف (اختياري)
-                </label>
-                <input
-                  type="text"
-                  value={phone}
-                  onChange={(e) => setPhone(e.target.value)}
-                  placeholder="07xxxxxxxx"
-                  className="w-full h-14 px-4 rounded-lg border border-outline-variant bg-surface focus:border-primary focus:ring-1 focus:ring-primary transition-all outline-none"
-                />
-              </div>
+         <div className="space-y-2">
+            <label className="text-sm font-medium text-on-surface block px-1">
+              رقم الهاتف (اختياري)
+            </label>
+            <input
+              type="text"
+              value={phone}
+              onChange={(e) => {
+                setPhone(e.target.value)
+                if (phoneError) setPhoneError('')
+              }}
+              placeholder="07xxxxxxxx"
+              className={`w-full h-14 px-4 rounded-lg border bg-surface focus:ring-1 focus:ring-primary transition-all outline-none ${
+                phoneError ? 'border-error' : 'border-outline-variant focus:border-primary'
+              }`}
+            />
+            {phoneError && <p className="text-error text-xs px-1">{phoneError}</p>}
+          </div>
 
               <button
                 type="submit"
