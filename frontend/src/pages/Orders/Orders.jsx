@@ -2,11 +2,13 @@ import { useState, useEffect } from 'react'
 import { getOrders } from '../../services/orderService'
 import { getProducts } from '../../services/productService'
 
+const ACTIVE_STATUSES = ['pending', 'shipped']
+
 const STATUS_LABELS = {
   pending: { label: 'قيد المعالجة', className: 'bg-primary-container/10 text-primary-container' },
-  shipped: { label: 'تم الشحن', className: 'bg-secondary/10 text-secondary' },
-  delivered: { label: 'تم التوصيل', className: 'bg-emerald-100 text-emerald-700' },
-  cancelled: { label: 'ملغى', className: 'bg-error/10 text-error' },
+  shipped: { label: 'قيد الشحن', className: 'bg-secondary/10 text-secondary' },
+  delivered: { label: 'تم التوصيل', className: 'text-emerald-600' },
+  cancelled: { label: 'ملغى', className: 'text-error' },
 }
 
 function Orders() {
@@ -48,9 +50,20 @@ function Orders() {
       </div>
     )
 
+  const totalSpent = orders.reduce((sum, o) => sum + Number(o.total_amount), 0)
+  const activeOrders = orders.filter((o) => ACTIVE_STATUSES.includes(o.order_status))
+  const pastOrders = orders.filter((o) => !ACTIVE_STATUSES.includes(o.order_status))
+
+  const getOrderSummaryText = (order) => {
+    if (order.items.length === 0) return ''
+    const first = productNameById[order.items[0].product_id] || `منتج #${order.items[0].product_id}`
+    const rest = order.items.length - 1
+    return rest > 0 ? `${first} + ${rest} منتج آخر` : first
+  }
+
   return (
     <div className="min-h-screen bg-surface font-sans" dir="rtl">
-      <div className="max-w-4xl mx-auto px-4 md:px-16 py-10">
+      <div className="max-w-5xl mx-auto px-4 md:px-16 py-10">
         <h1 className="text-2xl md:text-3xl font-bold text-primary mb-8">
           طلباتي
         </h1>
@@ -63,50 +76,105 @@ function Orders() {
             <p className="text-on-surface-variant">مفيش طلبات لسه</p>
           </div>
         ) : (
-          <div className="space-y-4">
-            {orders.map((order) => {
-              const status = STATUS_LABELS[order.order_status] || {
-                label: order.order_status,
-                className: 'bg-surface-container text-on-surface-variant',
-              }
-              return (
-                <div key={order.id} className="bg-white rounded-xl p-6 shadow-sm">
-                  <div className="flex justify-between items-start mb-4">
-                    <div>
-                      <p className="font-bold text-primary">طلب #{order.id}</p>
-                      <p className="text-xs text-on-surface-variant">
-                        {new Date(order.created_at).toLocaleDateString('ar-EG')}
-                      </p>
-                    </div>
-                    <span className={`px-3 py-1 rounded-full text-xs font-bold ${status.className}`}>
-                      {status.label}
-                    </span>
-                  </div>
+          <div className="space-y-10">
+            {/* إجمالي المدفوع */}
+            <div className="bg-primary text-white p-6 rounded-2xl shadow-sm flex items-center justify-between max-w-sm">
+              <div>
+                <p className="text-white/70 text-sm mb-1">إجمالي المدفوع بالموقع</p>
+                <h3 className="text-2xl font-bold">{totalSpent.toFixed(2)} د.أ</h3>
+              </div>
+              <span className="material-symbols-outlined text-4xl opacity-30">payments</span>
+            </div>
 
-                  <div className="space-y-1 mb-4">
-                    {order.items.map((item) => (
-                      <div key={item.id} className="flex justify-between text-sm text-on-surface-variant">
-                        <span>
-                          {productNameById[item.product_id] || `منتج #${item.product_id}`} × {item.quantity}
-                        </span>
-                        <span>
-                          {(Number(item.price_at_purchase) * item.quantity).toFixed(2)} د.أ
-                        </span>
+            {/* الطلبات النشطة */}
+            <section>
+              <h2 className="text-lg font-bold text-primary flex items-center gap-2 mb-4">
+                <span className="material-symbols-outlined text-secondary">local_shipping</span>
+                الطلبات النشطة
+              </h2>
+              {activeOrders.length === 0 ? (
+                <p className="text-on-surface-variant text-sm">مفيش طلبات نشطة حاليًا</p>
+              ) : (
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                  {activeOrders.map((order) => {
+                    const status = STATUS_LABELS[order.order_status] || {
+                      label: order.order_status,
+                      className: 'bg-surface-container text-on-surface-variant',
+                    }
+                    return (
+                      <div key={order.id} className="bg-white border border-outline-variant/50 p-5 rounded-xl">
+                        <div className="flex justify-between items-start mb-3">
+                          <div>
+                            <p className="text-xs text-on-surface-variant">طلب #{order.id}</p>
+                            <h4 className="font-bold text-primary">{getOrderSummaryText(order)}</h4>
+                          </div>
+                          <span className={`px-3 py-1 rounded-full text-xs font-bold ${status.className}`}>
+                            {status.label}
+                          </span>
+                        </div>
+                        <div className="flex justify-between items-center text-sm">
+                          <span className="text-on-surface-variant">
+                            {new Date(order.created_at).toLocaleDateString('ar-EG')}
+                          </span>
+                          <span className="font-bold text-primary">
+                            {Number(order.total_amount).toFixed(2)} د.أ
+                          </span>
+                        </div>
                       </div>
-                    ))}
-                  </div>
-
-                  <div className="flex justify-between items-center pt-3 border-t border-outline-variant">
-                    <span className="text-sm text-on-surface-variant">
-                      طريقة الدفع: {order.payment_method === 'cash' ? 'عند الاستلام' : 'بطاقة'}
-                    </span>
-                    <span className="font-bold text-primary">
-                      {Number(order.total_amount).toFixed(2)} د.أ
-                    </span>
-                  </div>
+                    )
+                  })}
                 </div>
-              )
-            })}
+              )}
+            </section>
+
+            {/* سجل الطلبات */}
+            <section className="bg-white rounded-2xl shadow-sm overflow-hidden">
+              <div className="p-5 border-b border-outline-variant">
+                <h2 className="text-lg font-bold text-primary">سجل الطلبات السابقة</h2>
+              </div>
+              {pastOrders.length === 0 ? (
+                <p className="p-6 text-on-surface-variant text-sm">مفيش طلبات مكتملة أو ملغاة لسه</p>
+              ) : (
+                <div className="overflow-x-auto">
+                  <table className="w-full text-right">
+                    <thead>
+                      <tr className="bg-surface-container/40 text-on-surface-variant text-xs">
+                        <th className="px-4 py-3 font-semibold">رقم الطلب</th>
+                        <th className="px-4 py-3 font-semibold">التاريخ</th>
+                        <th className="px-4 py-3 font-semibold">المنتجات</th>
+                        <th className="px-4 py-3 font-semibold">الإجمالي</th>
+                        <th className="px-4 py-3 font-semibold">الحالة</th>
+                      </tr>
+                    </thead>
+                    <tbody className="divide-y divide-outline-variant/40">
+                      {pastOrders.map((order) => {
+                        const status = STATUS_LABELS[order.order_status] || {
+                          label: order.order_status,
+                          className: 'text-on-surface-variant',
+                        }
+                        return (
+                          <tr key={order.id}>
+                            <td className="px-4 py-3 font-medium">#{order.id}</td>
+                            <td className="px-4 py-3 text-sm text-on-surface-variant">
+                              {new Date(order.created_at).toLocaleDateString('ar-EG')}
+                            </td>
+                            <td className="px-4 py-3 text-sm">{getOrderSummaryText(order)}</td>
+                            <td className="px-4 py-3 font-bold text-primary">
+                              {Number(order.total_amount).toFixed(2)} د.أ
+                            </td>
+                            <td className="px-4 py-3">
+                              <span className={`text-xs font-bold ${status.className}`}>
+                                {status.label}
+                              </span>
+                            </td>
+                          </tr>
+                        )
+                      })}
+                    </tbody>
+                  </table>
+                </div>
+              )}
+            </section>
           </div>
         )}
       </div>
