@@ -5,7 +5,7 @@ from app.models.cart import Cart
 from app.models.cart_item import CartItem
 from app.models.product import Product
 from app.schemas.order import OrderCreate
-
+from app.models.order import OrderStatus
 
 def get_orders_by_user(db: Session, user_id: int) -> list[Order]:
     return db.query(Order).filter(Order.user_id == user_id).all()
@@ -13,7 +13,24 @@ def get_orders_by_user(db: Session, user_id: int) -> list[Order]:
 
 def get_order_by_id(db: Session, user_id: int, order_id: int) -> Order | None:
     return db.query(Order).filter(Order.id == order_id, Order.user_id == user_id).first()
+def get_all_orders(db: Session) -> list[Order]:
+    return db.query(Order).all()
 
+
+def update_order_status(db: Session, order_id: int, new_status: str) -> Order:
+    order = db.query(Order).filter(Order.id == order_id).first()
+    if order is None:
+        raise ValueError("الطلب غير موجود")
+
+    try:
+        status_enum = OrderStatus(new_status)
+    except ValueError:
+        raise ValueError("حالة الطلب غير صالحة")
+
+    order.order_status = status_enum
+    db.commit()
+    db.refresh(order)
+    return order
 
 def create_order_from_cart(db: Session, user_id: int, order_data: OrderCreate) -> Order:
     cart = db.query(Cart).filter(Cart.user_id == user_id).first()
@@ -55,6 +72,7 @@ def create_order_from_cart(db: Session, user_id: int, order_data: OrderCreate) -
             price_at_purchase=product.price,
         )
         db.add(order_item)
+        product.stock_quantity -= item.quantity
 
     for item in cart.items:
         db.delete(item)

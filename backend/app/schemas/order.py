@@ -8,6 +8,9 @@ class OrderCreate(BaseModel):
     payment_method: str   
     phone: str | None = None
 
+class OrderStatusUpdate(BaseModel):
+    order_status: str
+
 class OrderItemResponse(BaseModel):
     id: int
     product_id: int
