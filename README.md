@@ -46,24 +46,22 @@ A full-stack e-commerce platform for pet supplies, built end-to-end from databas
 
 | Login | Register |
 |---|---|
-| ![Login](./docs/screenshots/1.png) | ![Register](./docs/screenshots/2.png) |
+| ![Login page](./docs/screenshots/1.png) | ![Register page](./docs/screenshots/2.png) |
 
-| Storefront | 
-|![Products page](./docs/screenshots/3.png) |
+### Home
+![Home page](./docs/screenshots/3.png)
 
-| Product listing | Profile |
+| Products | Cart |
 |---|---|
-| ![Products page](./docs/screenshots/4.png) | ![Profile page](./docs/screenshots/7.png) |
+| ![Products listing page](./docs/screenshots/4.png) | ![Cart page](./docs/screenshots/5.png) |
 
-| Cart | Checkout |
+| Checkout | Profile |
 |---|---|
-| ![Cart page](./docs/screenshots/5.png) | ![Checkout](./docs/screenshots/6.png) |
+| ![Checkout page](./docs/screenshots/6.png) | ![Profile page](./docs/screenshots/7.png) |
 
-| Admin dashboard | Admin dashboard |
+| Admin — Products | Admin — Orders |
 |---|---|
-| ![Products page](./docs/screenshots/products.png) | ![Orders page](./docs/screenshots/orders.png) |
-
-> Place your image files under `docs/screenshots/` with the filenames above, or update the paths to match your own naming.
+| ![Admin products management](./docs/screenshots/products.png) | ![Admin orders management](./docs/screenshots/orders.png) |
 
 ---
 
